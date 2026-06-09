@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Product } from "../../models/Product";
-import { getProducts } from "../../services/productService";
+import { deleteProduct, getProducts } from "../../services/productService";
 import "./ProductList.css";
 import { useNavigate } from "react-router-dom";
 import { FaPlus } from "react-icons/fa"; 
@@ -25,6 +25,22 @@ function ProductList() {
       setLoading(false);
     }
   };
+
+  const handleDelete = async (id: number) => {
+  if (!window.confirm("Are you sure you want to delete this product?")) {
+    return;
+  }
+
+  try {
+    await deleteProduct(id);
+    alert("Product deleted successfully");
+
+    loadProducts(); // reload table
+  } catch (error) {
+    console.error(error);
+    alert("Failed to delete product");
+  }
+};
 const navigate = useNavigate();
   if (loading) return <h2>Loading...</h2>;
 
@@ -68,12 +84,19 @@ const navigate = useNavigate();
               <td>{item.colorFastness}</td>
               <td>{item.pillingTest}</td>
               <td>{item.twist}</td>
-              <td>
+             <td>
                   <button
                     className="edit-btn"
                     onClick={() => navigate(`/product-edit/${item.id}`)}
                   >
-                    <FaEdit />
+                    <FaEdit /> Edit
+                  </button>
+
+                  <button
+                    className="delete-btn"
+                    onClick={() => handleDelete(item.id)}
+                  >
+                    🗑 Delete
                   </button>
                 </td>
             </tr>

@@ -29,9 +29,6 @@ export const getProductById = async (id: number) => {
   return response.data;
 };
 
- 
- 
-
 export const updateProduct = async (
   id: number,
   product: Product
@@ -42,4 +39,10 @@ export const updateProduct = async (
   );
 console.log("Update response:", response);
   return response.data;
+};
+
+export const deleteProduct = async (id: number) => {
+  return await axios.delete(
+    `${API_BASE_URL}/delete/${id}`
+  );
 };
